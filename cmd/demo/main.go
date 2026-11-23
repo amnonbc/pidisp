@@ -84,8 +84,8 @@ func main() {
 // renderGradientSweep fills the display with a rotating color gradient.
 func renderGradientSweep(buf *image.RGBA, width, height int, frame int) {
 	hueOffset := float64(frame%360) / 360
-	for y := 0; y < height; y++ {
-		for x := 0; x < width; x++ {
+	for y := range height {
+		for x := range width {
 			hue := math.Mod(float64(x)/float64(width)+hueOffset, 1.0)
 			sat := float64(y) / float64(height)
 			val := 1.0
@@ -98,8 +98,8 @@ func renderGradientSweep(buf *image.RGBA, width, height int, frame int) {
 // renderBouncingRects draws animated colored rectangles bouncing around.
 func renderBouncingRects(buf *image.RGBA, width, height int, frame int) {
 	// Fill background
-	for y := 0; y < height; y++ {
-		for x := 0; x < width; x++ {
+	for y := range height {
+		for x := range width {
 			buf.SetRGBA(x, y, color.RGBA{R: 20, G: 20, B: 30, A: 0xFF})
 		}
 	}
@@ -107,12 +107,12 @@ func renderBouncingRects(buf *image.RGBA, width, height int, frame int) {
 	// Draw bouncing rectangles
 	rectSize := 40
 	colors := []color.RGBA{
-		{R: 255, G: 0, B: 0, A: 0xFF},     // Red
-		{R: 0, G: 255, B: 0, A: 0xFF},     // Green
-		{R: 0, G: 0, B: 255, A: 0xFF},     // Blue
-		{R: 255, G: 255, B: 0, A: 0xFF},   // Yellow
-		{R: 255, G: 0, B: 255, A: 0xFF},   // Magenta
-		{R: 0, G: 255, B: 255, A: 0xFF},   // Cyan
+		{R: 255, G: 0, B: 0, A: 0xFF},   // Red
+		{R: 0, G: 255, B: 0, A: 0xFF},   // Green
+		{R: 0, G: 0, B: 255, A: 0xFF},   // Blue
+		{R: 255, G: 255, B: 0, A: 0xFF}, // Yellow
+		{R: 255, G: 0, B: 255, A: 0xFF}, // Magenta
+		{R: 0, G: 255, B: 255, A: 0xFF}, // Cyan
 	}
 
 	for i, col := range colors {
@@ -126,8 +126,8 @@ func renderBouncingRects(buf *image.RGBA, width, height int, frame int) {
 
 // drawFilledRect draws a filled rectangle.
 func drawFilledRect(buf *image.RGBA, x, y, w, h int, col color.RGBA) {
-	for dy := 0; dy < h; dy++ {
-		for dx := 0; dx < w; dx++ {
+	for dy := range h {
+		for dx := range w {
 			px := x + dx
 			py := y + dy
 			if px >= 0 && px < buf.Bounds().Max.X && py >= 0 && py < buf.Bounds().Max.Y {

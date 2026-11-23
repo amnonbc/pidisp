@@ -46,8 +46,8 @@ func main() {
 	fmt.Print("4. Testing drawing into buffer... ")
 	start = time.Now()
 	red := color.RGBA{R: 255, G: 0, B: 0, A: 255}
-	for x := 0; x < w; x++ {
-		for y := 0; y < h; y++ {
+	for x := range w {
+		for y := range h {
 			buf.SetRGBA(x, y, red)
 		}
 	}
@@ -65,8 +65,8 @@ func main() {
 	fmt.Print("6. Testing second Flip()... ")
 	buf = d.BackBuffer()
 	green := color.RGBA{R: 0, G: 255, B: 0, A: 255}
-	for x := 0; x < w; x++ {
-		for y := 0; y < h; y++ {
+	for x := range w {
+		for y := range h {
 			buf.SetRGBA(x, y, green)
 		}
 	}

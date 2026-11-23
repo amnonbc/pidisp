@@ -15,7 +15,6 @@ func init() {
 	})))
 }
 
-
 // BenchmarkBackBufferRenderFlip benchmarks the zero-copy rendering path.
 // This tests the optimized BackBuffer() -> draw -> Flip() workflow.
 func BenchmarkBackBufferRenderFlip(b *testing.B) {
@@ -45,7 +44,6 @@ func BenchmarkBlitAPI(b *testing.B) {
 		b.Skipf("Display unavailable: %v", err)
 	}
 	defer d.Close()
-
 
 	w, h := d.Width(), d.Height()
 	img := image.NewRGBA(image.Rect(0, 0, w, h))
@@ -211,13 +209,7 @@ func fillBuffer(buf *image.RGBA, w, h int, color32 uint32) {
 		A: 0xFF,
 	}
 	// Fill only a 100x100 region (realistic partial update)
-	size := 100
-	if w < size {
-		size = w
-	}
-	if h < size {
-		size = h
-	}
+	size := min(h, min(w, 100))
 	for x := 0; x < size; x++ {
 		for y := 0; y < size; y++ {
 			buf.SetRGBA(x, y, c)
